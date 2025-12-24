@@ -1,0 +1,31 @@
+---
+# --- denotes start of YAML file
+
+#Added update_cache: yes: Good practice when installing packages
+
+
+- name: Install & Start nginx
+  hosts: all   
+  become: true 
+
+  tasks:
+    - name: Install nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+    
+    - name: Start nginx
+      service:
+        name: nginx
+        state: started
+        
+
+# To run this file use command:
+# ansible-playbook -i inventory FirstPlaybook.yml
+# This will give you complete information on how it worked 
+
+# To add more details for debugging:
+# ansible-playbook -v -i inventory FirstPlaybook.yml
+# ansible-playbook -vvv -i inventory FirstPlaybook.yml
+# -v is verbose mode, more "v"s = more detailed output

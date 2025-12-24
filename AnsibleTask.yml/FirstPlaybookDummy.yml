@@ -1,0 +1,45 @@
+
+# this file is to understand that how to write the task-- this won't actually run 
+# check the MainPlaybook
+# --- denotes yaml file
+
+---
+
+-name : Install & Start ngnix
+hosts : all   
+become : root 
+
+tasks :
+    -name : Install ngnix
+
+    {
+    shell : apt install ngnix 
+
+    # or
+
+    apt:
+    name: ngnix
+    state: present  
+
+    }
+    
+    -name : Start ngnix
+
+    {
+    shell : systemctl start ngnix
+
+    # or 
+    service:
+    name : ngnix
+    state : started
+
+    }
+
+# To run this file use command = ansible-playbook -i inventory FirstPlaybook.yml
+# This will give you complete information how it worked 
+# also to add more details to understand you can run : ansible-playbook -vvv -i inventory FirstPlaybook.yml
+# -v is the verbose here and no. of "v" defines the level of explanation
+
+
+
+     
